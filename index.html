@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Yacht Village Flats — Студии-квартиры у озера Иссык-Куль, Чолпон-Ата</title>
+  <meta name="description" content="Семейные студии-квартиры на первой береговой линии озера Иссык-Куль в Чолпон-Ате (Yacht Village). Прямое бронирование, расчёт стоимости и видеообзор." />
+  <link rel="canonical" href="https://yachtvillageflats.cc.kg/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Yacht Village Flats — Чолпон-Ата, Иссык-Куль" />
+  <meta property="og:description" content="Семейные студии-квартиры в Yacht Village на берегу Иссык-Куля. Заезд с 13:00, выезд до 11:00." />
+  <meta property="og:url" content="https://yachtvillageflats.cc.kg/" />
+  <meta property="og:image" content="https://yachtvillageflats.cc.kg/img/preview.jpg" />
+
+  <!-- Telegram Web App SDK для работы внутри клиента Telegram и корректного фолбэка в браузере -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LodgingBusiness",
+    "name": "Yacht Village Flats",
+    "url": "https://yachtvillageflats.cc.kg/",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Чолпон-Ата",
+      "addressRegion": "Иссык-Кульская область",
+      "addressCountry": "KG"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 42.640344,
+      "longitude": 77.076241
+    },
+    "checkinTime": "13:00",
+    "checkoutTime": "11:00",
+    "priceRange": "$$"
+  }
+  </script>
+
+  <style>
+    :root {
+      /* Базовая палитра берегового отдыха Yacht Village с поддержкой переменных Telegram */
+      --bg: var(--tg-theme-bg-color, #f6f8fa);
+      --surface: var(--tg-theme-secondary-bg-color, #ffffff);
+      --surface-2: #eef2f6;
+      --text: var(--tg-theme-text-color, #0f172a);
+      --muted: var(--tg-theme-hint-color, #475569);
+      --accent: var(--tg-theme-button-color, #0284c7);
+      --accent-hover: #0369a1;
+      --accent-text: var(--tg-theme-button-text-color, #ffffff);
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --border: #e2e8f0;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    [data-theme="dark"] {
+      --bg: var(--tg-theme-bg-color, #0b1120);
+      --surface: var(--tg-theme-secondary-bg-color, #111827);
+      --surface-2: #1e293b;
+      --text: var(--tg-theme-text-color, #f8fafc);
+      --muted: var(--tg-theme-hint-color, #94a3b8);
+      --accent: var(--tg-theme-button-color, #38bdf8);
+      --accent-hover: #7dd3fc;
+      --accent-text: var(--tg-theme-button-text-color, #062233);
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --border: #1f2937;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: calc(20px + var(--safe-bottom));
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img, video { display: block; max-width: 100%; }
+    button, input, select { font: inherit; color: inherit; }
+
+    .container {
+      width: min(1160px, 100% - 32px);
+      margin-inline: auto;
+    }
+
+    /* Шапка адаптирована под компактный экран Telegram Mini App */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 84%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 62px;
+    }
+
+    .brand { font-weight: 700; font-size: 1rem; white-space: nowrap; }
+
+    .nav { display: flex; gap: 18px; font-size: 0.9rem; color: var(--muted); }
+    .nav a:hover { color: var(--text); }
+
+    .header-actions { display: flex; align-items: center; gap: 6px; }
+
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      padding: 6px 9px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .lang-btn.active { background: var(--accent); color: var(--accent-text); }
+
+    .icon-btn, .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 8px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .icon-btn { padding: 7px 10px; }
+    .icon-btn:hover, .btn:hover { border-color: var(--accent); }
+    .icon-btn:active, .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    section { padding: 54px 0; }
+    .section-head { margin-bottom: 24px; }
+    .section-head h2 { font-size: clamp(1.45rem, 2.8vw, 2.05rem); letter-spacing: -0.02em; margin-bottom: 8px; }
+    .section-head p { color: var(--muted); max-width: 720px; }
+
+    .hero { padding-top: 32px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center; }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 { font-size: clamp(1.85rem, 4vw, 2.9rem); line-height: 1.15; letter-spacing: -0.025em; margin-bottom: 14px; }
+    .hero-sub { color: var(--muted); font-size: 1rem; margin-bottom: 20px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+
+    .hero-perks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .perk { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; font-size: 0.85rem; }
+    .perk strong { display: block; font-size: 0.94rem; margin-bottom: 2px; }
+    .perk span { color: var(--muted); }
+
+    .hero-media {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      background: var(--surface-2);
+      aspect-ratio: 4 / 3;
+    }
+
+    .hero-media img { width: 100%; height: 100%; object-fit: cover; }
+
+    .floating-tag {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      background: color-mix(in srgb, var(--surface) 90%, transparent);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .card-img { aspect-ratio: 16 / 10; object-fit: cover; width: 100%; background: var(--surface-2); }
+
+    .price-row { display: flex; align-items: baseline; justify-content: space-between; margin-top: auto; padding-top: 8px; }
+    .price { font-size: 1.12rem; font-weight: 700; color: var(--accent); }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .tab-btn.active { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+
+    .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .gallery-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      aspect-ratio: 4 / 3;
+      background: var(--surface-2);
+      padding: 0;
+    }
+
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.25s ease; }
+    .gallery-item:hover img { transform: scale(1.04); }
+
+    .video-box {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .video-player {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      background: #020617;
+      border: 1px solid var(--border);
+      object-fit: cover;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 6, 23, 0.9);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      gap: 14px;
+    }
+
+    .lightbox.open { display: flex; }
+    .lb-main { max-width: min(920px, 100%); max-height: 68vh; border-radius: 12px; object-fit: contain; }
+    .lb-caption { color: #e2e8f0; font-size: 0.92rem; text-align: center; }
+    .lb-controls { display: flex; gap: 10px; align-items: center; }
+    .lb-thumbs { display: flex; gap: 8px; overflow-x: auto; max-width: 100%; padding-bottom: 4px; }
+    .lb-thumb { width: 64px; height: 46px; object-fit: cover; border-radius: 8px; opacity: 0.55; cursor: pointer; border: 2px solid transparent; }
+    .lb-thumb.active { opacity: 1; border-color: #38bdf8; }
+
+    .social-banner {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .season-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+    }
+
+    summary { font-weight: 600; cursor: pointer; list-style: none; }
+    details p { margin-top: 10px; color: var(--muted); font-size: 0.95rem; }
+
+    .booking-wrap { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: start; }
+    .form-card, .calc-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 16px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 0.86rem; font-weight: 600; color: var(--muted); }
+    .field input, .field select { border: 1px solid var(--border); background: var(--bg); border-radius: 10px; padding: 10px 12px; outline: none; }
+    .field input:focus, .field select:focus { border-color: var(--accent); }
+
+    .calc-line { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.95rem; }
+    .calc-total { display: flex; justify-content: space-between; padding-top: 12px; margin-top: 12px; border-top: 1px solid var(--border); font-size: 1.15rem; font-weight: 700; }
+
+    /* Встроенный баннер уведомлений (используется в браузере и как фолбэк) */
+    .notice-toast {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      font-size: 0.88rem;
+      display: none;
+    }
+    .notice-toast.show { display: block; }
+
+    .map-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; align-items: stretch; }
+    .map-frame { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); min-height: 320px; background: var(--surface-2); }
+    .map-frame iframe { width: 100%; height: 100%; min-height: 320px; border: 0; }
+    .map-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+    .nav-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+
+    footer { border-top: 1px solid var(--border); padding: 26px 0; color: var(--muted); font-size: 0.88rem; }
+
+    @media (max-width: 900px) {
+      .nav { display: none; }
+      .hero-grid, .booking-wrap, .map-grid, .grid-3, .grid-2, .video-box { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-perks { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .brand { font-size: 0.92rem; }
+      .icon-btn, .btn { padding: 7px 10px; font-size: 0.82rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="brand">Yacht Village Flats</a>
+
+      <nav class="nav" aria-label="Навигация">
+        <a href="#rooms" data-i="navRooms">Студии</a>
+        <a href="#area" data-i="navArea">Территория</a>
+        <a href="#seasons" data-i="navSeasons">Сезоны</a>
+        <a href="#faq">FAQ</a>
+        <a href="#book" data-i="navBook">Бронирование</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Язык">
+          <button type="button" class="lang-btn active" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ky">KY</button>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Переключить тему">🌓</button>
+        <button type="button" id="headerWaBtn" class="btn btn-primary">WhatsApp</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge" data-i="heroBadge">Чолпон-Ата • Иссык-Куль • Yacht Village</span>
+          <h1 data-i="heroTitle">Семейные студии-квартиры у озера Иссык-Куль</h1>
+          <p class="hero-sub" data-i="heroSub">
+            Тихий отдых на берегу в закрытом комплексе Yacht Village. Удобно для семьи и удалённой работы, прямой контакт с хозяином без посредников.
+          </p>
+          <div class="hero-cta">
+            <a href="#book" class="btn btn-primary" data-i="ctaCalc">Рассчитать стоимость</a>
+            <a href="#rooms" class="btn" data-i="ctaRooms">Выбрать студию</a>
+          </div>
+          <div class="hero-perks">
+            <div class="perk">
+              <strong data-i="perk1Title">Заезд / выезд</strong>
+              <span data-i="perk1Text">с 13:00 • до 11:00</span>
+            </div>
+            <div class="perk">
+              <strong data-i="perk2Title">Для всей семьи</strong>
+              <span data-i="perk2Text">кухня, Wi-Fi, парковка</span>
+            </div>
+            <div class="perk">
+              <strong data-i="perk3Title">Напрямую</strong>
+              <span data-i="perk3Text">быстрый ответ в WhatsApp</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80" alt="Yacht Village Flats на берегу Иссык-Куля" />
+          <div class="floating-tag" data-i="heroTag">Yacht Village • Чолпон-Ата</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rooms">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i="roomsTitle">Студии-квартиры</h2>
+          <p data-i="roomsSub">Выберите подходящий вариант по вместимости и виду из окна. Итоговая сумма пересчитывается в калькуляторе ниже.</p>
+        </div>
+        <div class="grid-3" id="roomsGrid"></div>
+      </div>
+    </section>
+
+    <section id="nearby" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i="nearbyTitle">Рядом с комплексом</h2>
+          <p data-i="nearbySub">Всё необходимое для прогулок, купания и отдыха в шаговой доступности.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-body">
+              <h3 data-i="near1Title">Пляж и пирс</h3>
+              <p class="muted" data-i="near1Text">Песчаный берег, спокойная вода и прогулки вдоль кромки озера.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-body">
+              <h3 data-i="near2Title">Инфраструктура Чолпон-Аты</h3>
+              <p class="muted" data-i="near2Text">Кафе, магазины, культурные локации и удобный подъезд по трассе.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-body">
+              <h3 data-i="near3Title">Территория Yacht Village</h3>
+              <p class="muted" data-i="near3Text">Охраняемый периметр, зелёные зоны и места для спокойного отдыха.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="area">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i="galleryTitle">Территория, студии и виды</h2>
+          <p data-i="gallerySub">Нажмите на любое фото, чтобы открыть просмотр в полном размере.</p>
+        </div>
+
+        <div class="tabs" id="galleryTabs">
+          <button type="button" class="tab-btn active" data-cat="all" data-i="tabAll">Все фото</button>
+          <button type="button" class="tab-btn" data-cat="flats" data-i="tabFlats">Студии</button>
+          <button type="button" class="tab-btn" data-cat="lake" data-i="tabLake">Озеро и пляж</button>
+          <button type="button" class="tab-btn" data-cat="territory" data-i="tabTerritory">Территория</button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+
+        <div class="video-box">
+          <video
+            id="promoVideo"
+            class="video-player"
+            controls
+            preload="metadata"
+            poster="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80"
+          >
+            <source src="" type="video/mp4" />
+          </video>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <h3 data-i="videoTitle">Видеообзор комплекса и отдыха у озера</h3>
+            <p class="muted" data-i="videoDesc">
+              Укажите прямую ссылку на `.mp4` в `VIDEO_URL` внутри скрипта для встроенного плеера или смотрите свежие короткие видео в Instagram.
+            </p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:4px;">
+              <button type="button" id="videoIgBtn" class="btn btn-primary" data-i="videoBtn">Смотреть в Instagram</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="social-banner">
+          <div>
+            <strong data-i="socialTitle">Свежие фото и актуальные окна бронирования</strong>
+            <p class="muted" data-i="socialSub">Следите за обновлениями в Instagram или смотрите доступность на Booking.com.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" id="igLink" class="btn">Instagram</button>
+            <button type="button" id="bookingLink" class="btn">Booking.com</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="terms" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i="termsTitle">Условия проживания</h2>
+          <p data-i="termsSub">Прозрачные правила заселения и комфортного отдыха для всех гостей.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-body">
+              <h3 data-i="term1Title">Заезд и выезд</h3>
+              <p class="muted" data-i="term1Text">Стандартный заезд — с 13:00, выезд — до 11:00. Ранний заезд или поздний выезд согласуются заранее при наличии свободных дней.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-body">
+              <h3 data-i="term2Title">Тишина и бережное отношение</h3>
+              <p class="muted" data-i="term2Text">Комплекс ориентирован на семейный и спокойный отдых. Просим соблюдать режим тишины в вечернее и ночное время.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="seasons">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i="seasonsTitle">Иссык-Куль в любое время года</h2>
+          <p data-i="seasonsSub">Чолпон-Ата расположена на северном берегу Иссык-Куля на высоте около 1600 м — чистый горный воздух и мягкий климат круглый год.</p>
+        </div>
+
+        <div class="tabs" id="seasonTabs">
+          <button type="button" class="tab-btn active" data-season="summer" data-i="seasonSummer">Лето</button>
+          <button type="button" class="tab-btn" data-season="autumn" data-i="seasonAutumn">Осень</button>
+          <button type="button" class="tab-btn" data-season="winter" data-i="seasonWinter">Зима</button>
+          <button type="button" class="tab-btn" data-season="spring" data-i="seasonSpring">Весна</button>
+        </div>
+
+        <div class="season-box" id="seasonBox"></div>
+      </div>
+    </section>
+
+    <section id="faq" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i="faqTitle">Частые вопросы</h2>
+        </div>
+        <div id="faqList"></div>
+      </div>
+    </section>
+
+    <section id="book">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i="bookTitle">Расчёт стоимости и заявка</h2>
+          <p data-i="bookSub">Выберите студию и даты — калькулятор посчитает количество ночей и ориентировочную стоимость, а заявка откроется в WhatsApp.</p>
+        </div>
+
+        <div class="booking-wrap">
+          <form class="form-card" id="bookingForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="guestName" data-i="lblName">Ваше имя</label>
+                <input type="text" id="guestName" name="name" placeholder="Азамат" required />
+              </div>
+              <div class="field">
+                <label for="guestPhone" data-i="lblPhone">Телефон / WhatsApp</label>
+                <input type="tel" id="guestPhone" name="phone" placeholder="+996 ..." required />
+              </div>
+              <div class="field">
+                <label for="roomSelect" data-i="lblRoom">Студия</label>
+                <select id="roomSelect" name="room"></select>
+              </div>
+              <div class="field">
+                <label for="guestsCount" data-i="lblGuests">Гостей</label>
+                <select id="guestsCount" name="guests">
+                  <option value="1">1</option>
+                  <option value="2" selected>2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="checkIn" data-i="lblIn">Заезд</label>
+                <input type="date" id="checkIn" name="checkIn" required />
+              </div>
+              <div class="field">
+                <label for="checkOut" data-i="lblOut">Выезд</label>
+                <input type="date" id="checkOut" name="checkOut" required />
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;" data-i="btnSendWa">
+              Отправить заявку в WhatsApp
+            </button>
+
+            <div id="formNotice" class="notice-toast" role="status" aria-live="polite"></div>
+          </form>
+
+          <aside class="calc-box" id="calcBox" aria-live="polite">
+            <h3 style="margin-bottom:14px;" data-i="calcTitle">Предварительный расчёт</h3>
+            <div class="calc-line">
+              <span class="muted" data-i="calcRoom">Вариант</span>
+              <strong id="calcRoomName">—</strong>
+            </div>
+            <div class="calc-line">
+              <span class="muted" data-i="calcPriceNight">Цена за ночь</span>
+              <strong id="calcNightPrice">$0</strong>
+            </div>
+            <div class="calc-line">
+              <span class="muted" data-i="calcNights">Ночей</span>
+              <strong id="calcNightsCount">1</strong>
+            </div>
+            <div class="calc-total">
+              <span data-i="calcTotal">Итого</span>
+              <span id="calcTotalPrice" style="color:var(--accent);">$0</span>
+            </div>
+            <p class="muted" style="margin-top:12px; font-size:0.82rem;" data-i="calcNote">
+              Точная стоимость подтверждается при бронировании в зависимости от сезона и длительности проживания.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="map" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i="mapTitle">Как добраться</h2>
+          <p data-i="mapSub">Чолпон-Ата, комплекс Yacht Village. Координаты: <span id="coordsText">42.640344, 77.076241</span></p>
+        </div>
+
+        <div class="map-grid">
+          <div class="map-frame">
+            <iframe
+              title="Карта Yacht Village Чолпон-Ата"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=77.065%2C42.633%2C77.088%2C42.647&layer=mapnik&marker=42.640344%2C77.076241">
+            </iframe>
+          </div>
+
+          <div class="map-card">
+            <h3 data-i="openInNav">Открыть в навигаторе</h3>
+            <div class="nav-links">
+              <button type="button" class="btn" data-ext-url="https://maps.google.com/?q=42.640344,77.076241">Google Maps</button>
+              <button type="button" class="btn" data-ext-url="https://2gis.kg/geo/77.076241,42.640344">2ГИС</button>
+              <button type="button" class="btn" data-ext-url="https://yandex.com/maps/?ll=77.076241%2C42.640344&z=16&pt=77.076241,42.640344">Яндекс Карты</button>
+              <button type="button" class="btn" data-ext-url="https://maps.apple.com/?ll=42.640344,77.076241&q=Yacht%20Village%20Flats">Apple Maps</button>
+            </div>
+            <button type="button" class="btn" id="copyCoordsBtn" data-i="copyCoords">Скопировать координаты</button>
+            <span id="copyStatus" class="muted" style="font-size:0.85rem; min-height:20px;"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px;">
+      <span>© <span id="year"></span> Yacht Village Flats • Чолпон-Ата</span>
+      <span data-i="footerNote">Семейные студии-квартиры на берегу озера Иссык-Куль</span>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Просмотр фото">
+    <img id="lbImg" class="lb-main" src="" alt="" />
+    <div id="lbCaption" class="lb-caption"></div>
+    <div class="lb-controls">
+      <button type="button" class="btn" id="lbPrev">←</button>
+      <button type="button" class="btn" id="lbNext">→</button>
+      <button type="button" class="btn" id="lbClose">✕</button>
+    </div>
+    <div class="lb-thumbs" id="lbThumbs"></div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "996700000000";
+    const INSTAGRAM_URL = "https://www.instagram.com/yacht_village_flats/";
+    const BOOKING_URL = "https://www.booking.com/";
+    const VIDEO_URL = "";
+
+    const ROOMS = [
+      {
+        id: "studio-garden",
+        title: { ru: "Студия с видом во двор", en: "Garden View Studio", ky: "Короо көрүнүштүү студия" },
+        desc: {
+          ru: "Уютная семейная студия с кухонной зоной, двуспальной кроватью и доп. местом. До 3 гостей.",
+          en: "Cozy family studio with kitchenette, double bed and extra space. Up to 3 guests.",
+          ky: "Ашкана зонасы, эки кишилик керебети жана кошумча орду бар үй-бүлөлүк студия. 3 конокко чейин."
+        },
+        price: 55,
+        img: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "studio-balcony",
+        title: { ru: "Студия с балконом", en: "Balcony Studio", ky: "Балкондуу студия" },
+        desc: {
+          ru: "Светлая студия с балконом для утреннего кофе, оборудованной кухней и Wi-Fi. До 4 гостей.",
+          en: "Bright studio with balcony, equipped kitchen and Wi-Fi. Up to 4 guests.",
+          ky: "Балкону, жабдылган ашканасы жана Wi-Fi бар жарык студия. 4 конокко чейин."
+        },
+        price: 70,
+        img: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "family-suite",
+        title: { ru: "Семейная студия комфорт", en: "Family Comfort Studio", ky: "Үй-бүлөлүк комфорт студия" },
+        desc: {
+          ru: "Просторный вариант для семьи или небольшой компании с зоной отдыха. До 5 гостей.",
+          en: "Spacious studio for family or small group with lounge area. Up to 5 guests.",
+          ky: "Үй-бүлө же чакан топ үчүн эс алуу зонасы бар кенен студия. 5 конокко чейин."
+        },
+        price: 85,
+        img: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80"
+      }
+    ];
+
+    const PHOTOS = [
+      { cat: "flats", src: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1000&q=80", cap: { ru: "Интерьер студии", en: "Studio interior", ky: "Студиянын ички көрүнүшү" } },
+      { cat: "flats", src: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1000&q=80", cap: { ru: "Светлая гостиная и кухня", en: "Living & kitchen area", ky: "Конок бөлмө жана ашкана" } },
+      { cat: "lake", src: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80", cap: { ru: "Берег и вода у комплекса", en: "Shoreline near the complex", ky: "Комплекстин жанындагы жээк" } },
+      { cat: "territory", src: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1000&q=80", cap: { ru: "Пространство для отдыха", en: "Relaxation space", ky: "Эс алуу мейкиндиги" } }
+    ];
+
+    const SEASONS = {
+      summer: {
+        title: { ru: "Лето на Иссык-Куле", en: "Summer at Issyk-Kul", ky: "Ысык-Көлдө жай" },
+        text: { ru: "Купальный сезон, прогулки по набережной, яхты, сап-борды и долгие тёплые вечера у воды.", en: "Swimming season, lakeside walks, yachts, paddleboards and warm evenings by the water.", ky: "Сууга түшүү мезгили, жээкте сейилдөө, яхталар жана жылуу кечтер." }
+      },
+      autumn: {
+        title: { ru: "Тихая бархатная осень", en: "Quiet Velvet Autumn", ky: "Тынч күз мезгили" },
+        text: { ru: "Меньше отдыхающих, прозрачный горный воздух, живописные закаты и комфортные условия для работы и перезагрузки.", en: "Fewer crowds, crisp mountain air, vivid sunsets and calm atmosphere for work and rest.", ky: "Аз эс алуучулар, таза тоо абасы, кооз күндүн батышы жана тынч эс алуу." }
+      },
+      winter: {
+        title: { ru: "Зимняя свежесть и горы", en: "Winter Air & Mountains", ky: "Кышкы таза аба жана тоолор" },
+        text: { ru: "Незамерзающее озеро на фоне снежных вершин, тишина и удобная база для поездок в горы и Каракол.", en: "Unfreezing lake framed by snowy peaks, quiet days and a convenient base for mountain trips.", ky: "Кар баскан чокулардын фонундагы көл, тынчтык жана тоолорго сапарларга ыңгайлуу шарт." }
+      },
+      spring: {
+        title: { ru: "Весеннее пробуждение", en: "Spring Awakening", ky: "Жазгы ойгонуу" },
+        text: { ru: "Свежий воздух, пробуждение природы у озера и спокойные выходные вдали от городского шума.", en: "Fresh air, nature waking up by the lake and peaceful getaways away from city noise.", ky: "Таза аба, көл жээгиндеги табияттын жанданышы жана шаар ызы-чуусунан алыс эс алуу." }
+      }
+    };
+
+    const FAQ_ITEMS = [
+      {
+        q: { ru: "Во сколько заезд и выезд?", en: "What are check-in and check-out times?", ky: "Кирүү жана чыгуу убактысы кандай?" },
+        a: { ru: "Заезд с 13:00, выезд до 11:00. Другое время можно обсудить заранее.", en: "Check-in is from 13:00, check-out until 11:00. Flexible times can be arranged in advance.", ky: "Кирүү саат 13:00дөн баштап, чыгуу саат 11:00гө чейин. Башка убакытты алдын ала макулдашса болот." }
+      },
+      {
+        q: { ru: "Есть ли кухня и посуда в студиях?", en: "Do studios have a kitchen and cookware?", ky: "Студияларда ашкана жана идиш-аяк барбы?" },
+        a: { ru: "Да, студии оборудованы базовой техникой и посудой для самостоятельного приготовления еды.", en: "Yes, studios feature basic kitchen appliances and cookware for self-catering.", ky: "Ооба, өз алдынча тамак жасоо үчүн керектүү жабдуулар жана идиш-аяктар бар." }
+      },
+      {
+        q: { ru: "Как забронировать быстрее всего?", en: "What is the fastest way to book?", ky: "Кантип тез брондосо болот?" },
+        a: { ru: "Заполните форму в блоке бронирования или нажмите кнопку внизу экрана — сформируется готовое сообщение для WhatsApp.", en: "Fill out the booking form or tap the main button to generate a ready message for WhatsApp.", ky: "Брондоо формасын толтуруңуз же негизги баскычты басыңыз — WhatsApp үчүн даяр билдирүү түзүлөт." }
+      }
+    ];
+
+    const I18N = {
+      ru: {
+        navRooms: "Студии", navArea: "Территория", navSeasons: "Сезоны", navBook: "Бронирование",
+        heroBadge: "Чолпон-Ата • Иссык-Куль • Yacht Village",
+        heroTitle: "Семейные студии-квартиры у озера Иссык-Куль",
+        heroSub: "Тихий отдых на берегу в закрытом комплексе Yacht Village. Удобно для семьи и удалённой работы, прямой контакт с хозяином без посредников.",
+        ctaCalc: "Рассчитать стоимость", ctaRooms: "Выбрать студию",
+        perk1Title: "Заезд / выезд", perk1Text: "с 13:00 • до 11:00",
+        perk2Title: "Для всей семьи", perk2Text: "кухня, Wi-Fi, парковка",
+        perk3Title: "Напрямую", perk3Text: "быстрый ответ в WhatsApp",
+        heroTag: "Yacht Village • Чолпон-Ата",
+        roomsTitle: "Студии-квартиры", roomsSub: "Выберите подходящий вариант по вместимости и виду из окна. Итоговая сумма пересчитывается в калькуляторе ниже.",
+        nearbyTitle: "Рядом с комплексом", nearbySub: "Всё необходимое для прогулок, купания и отдыха в шаговой доступности.",
+        near1Title: "Пляж и пирс", near1Text: "Песчаный берег, спокойная вода и прогулки вдоль кромки озера.",
+        near2Title: "Инфраструктура Чолпон-Аты", near2Text: "Кафе, магазины, культурные локации и удобный подъезд по трассе.",
+        near3Title: "Территория Yacht Village", near3Text: "Охраняемый периметр, зелёные зоны и места для спокойного отдыха.",
+        galleryTitle: "Территория, студии и виды", gallerySub: "Нажмите на любое фото, чтобы открыть просмотр в полном размере.",
+        tabAll: "Все фото", tabFlats: "Студии", tabLake: "Озеро и пляж", tabTerritory: "Территория",
+        videoTitle: "Видеообзор комплекса и отдыха у озера",
+        videoDesc: "Укажите прямую ссылку на `.mp4` в `VIDEO_URL` внутри скрипта для встроенного плеера или смотрите свежие короткие видео в Instagram.",
+        videoBtn: "Смотреть в Instagram",
+        socialTitle: "Свежие фото и актуальные окна бронирования", socialSub: "Следите за обновлениями в Instagram или смотрите доступность на Booking.com.",
+        termsTitle: "Условия проживания", termsSub: "Прозрачные правила заселения и комфортного отдыха для всех гостей.",
+        term1Title: "Заезд и выезд", term1Text: "Стандартный заезд — с 13:00, выезд — до 11:00. Ранний заезд или поздний выезд согласуются заранее при наличии свободных дней.",
+        term2Title: "Тишина и бережное отношение", term2Text: "Комплекс ориентирован на семейный и спокойный отдых. Просим соблюдать режим тишины в вечернее и ночное время.",
+        seasonsTitle: "Иссык-Куль в любое время года", seasonsSub: "Чолпон-Ата расположена на северном берегу Иссык-Куля на высоте около 1600 м — чистый горный воздух и мягкий климат круглый год.",
+        seasonSummer: "Лето", seasonAutumn: "Осень", seasonWinter: "Зима", seasonSpring: "Весна",
+        faqTitle: "Частые вопросы",
+        bookTitle: "Расчёт стоимости и заявка", bookSub: "Выберите студию и даты — калькулятор посчитает количество ночей и ориентировочную стоимость, а заявка откроется в WhatsApp.",
+        lblName: "Ваше имя", lblPhone: "Телефон / WhatsApp", lblRoom: "Студия", lblGuests: "Гостей", lblIn: "Заезд", lblOut: "Выезд",
+        btnSendWa: "Отправить заявку в WhatsApp",
+        calcTitle: "Предварительный расчёт", calcRoom: "Вариант", calcPriceNight: "Цена за ночь", calcNights: "Ночей", calcTotal: "Итого",
+        calcNote: "Точная стоимость подтверждается при бронировании в зависимости от сезона и длительности проживания.",
+        mapTitle: "Как добраться", openInNav: "Открыть в навигаторе", copyCoords: "Скопировать координаты",
+        copied: "Координаты скопированы",
+        footerNote: "Семейные студии-квартиры на берегу озера Иссык-Куль",
+        perNight: "/ ночь", selectBtn: "Выбрать",
+        tgMainBtn: "Забронировать",
+        errFields: "Пожалуйста, укажите имя и телефон/WhatsApp для заявки.",
+        sentNotice: "Заявка сформирована и отправлена в WhatsApp."
+      },
+      en: {
+        navRooms: "Studios", navArea: "Area", navSeasons: "Seasons", navBook: "Booking",
+        heroBadge: "Cholpon-Ata • Issyk-Kul • Yacht Village",
+        heroTitle: "Family Studio Apartments by Lake Issyk-Kul",
+        heroSub: "Calm lakeside stay inside Yacht Village. Great for families and remote work, direct contact with the host without middlemen.",
+        ctaCalc: "Calculate price", ctaRooms: "Choose a studio",
+        perk1Title: "Check-in / out", perk1Text: "from 13:00 • until 11:00",
+        perk2Title: "Family ready", perk2Text: "kitchen, Wi-Fi, parking",
+        perk3Title: "Direct host", perk3Text: "fast reply on WhatsApp",
+        heroTag: "Yacht Village • Cholpon-Ata",
+        roomsTitle: "Studio Apartments", roomsSub: "Pick a studio by capacity and view. The calculator below updates your estimated stay automatically.",
+        nearbyTitle: "Around the Complex", nearbySub: "Everything you need for walks, swimming and relaxation nearby.",
+        near1Title: "Beach & Shore", near1Text: "Sandy shore, calm water and walks along the lake.",
+        near2Title: "Cholpon-Ata Nearby", near2Text: "Cafes, shops, local spots and easy road access.",
+        near3Title: "Yacht Village Grounds", near3Text: "Secured grounds, green spaces and quiet areas.",
+        galleryTitle: "Grounds, Studios & Views", gallerySub: "Click any photo to view it in full size.",
+        tabAll: "All photos", tabFlats: "Studios", tabLake: "Lake & beach", tabTerritory: "Grounds",
+        videoTitle: "Video Tour & Lake Atmosphere",
+        videoDesc: "Set a direct `.mp4` URL in `VIDEO_URL` inside the script for built-in playback or watch short clips on Instagram.",
+        videoBtn: "Watch on Instagram",
+        socialTitle: "Fresh photos & open dates", socialSub: "Follow updates on Instagram or check availability on Booking.com.",
+        termsTitle: "House Rules", termsSub: "Clear terms for a smooth check-in and comfortable stay.",
+        term1Title: "Check-in & Check-out", term1Text: "Check-in is from 13:00, check-out until 11:00. Early check-in or late check-out can be arranged when available.",
+        term2Title: "Quiet & Care", term2Text: "Designed for family and peaceful rest. Please keep quiet hours in the evening and at night.",
+        seasonsTitle: "Issyk-Kul All Year Round", seasonsSub: "Cholpon-Ata sits on the northern shore of Issyk-Kul at ~1,600m elevation with crisp air and mild climate year-round.",
+        seasonSummer: "Summer", seasonAutumn: "Autumn", seasonWinter: "Winter", seasonSpring: "Spring",
+        faqTitle: "FAQ",
+        bookTitle: "Price Estimate & Request", bookSub: "Choose a studio and dates to calculate nights and estimated price, then send your request via WhatsApp.",
+        lblName: "Your name", lblPhone: "Phone / WhatsApp", lblRoom: "Studio", lblGuests: "Guests", lblIn: "Check-in", lblOut: "Check-out",
+        btnSendWa: "Send request via WhatsApp",
+        calcTitle: "Estimated Summary", calcRoom: "Option", calcPriceNight: "Per night", calcNights: "Nights", calcTotal: "Total",
+        calcNote: "Final price is confirmed upon booking depending on season and length of stay.",
+        mapTitle: "Getting There", openInNav: "Open in navigation", copyCoords: "Copy coordinates",
+        copied: "Coordinates copied",
+        footerNote: "Family studio apartments on Lake Issyk-Kul",
+        perNight: "/ night", selectBtn: "Select",
+        tgMainBtn: "Book Now",
+        errFields: "Please enter your name and phone / WhatsApp number.",
+        sentNotice: "Booking request opened in WhatsApp."
+      },
+      ky: {
+        navRooms: "Студиялар", navArea: "Аймак", navSeasons: "Мезгилдер", navBook: "Брондоо",
+        heroBadge: "Чолпон-Ата • Ысык-Көл • Yacht Village",
+        heroTitle: "Ысык-Көл жээгиндеги үй-бүлөлүк студия-батирлер",
+        heroSub: "Yacht Village комплексинде тынч эс алуу. Үй-бүлө жана аралыктан иштөө үчүн ыңгайлуу, ортомчусуз түз байланыш.",
+        ctaCalc: "Баасын эсептөө", ctaRooms: "Студия тандоо",
+        perk1Title: "Кирүү / чыгуу", perk1Text: "13:00дөн • 11:00гө чейин",
+        perk2Title: "Үй-бүлөгө ыңгайлуу", perk2Text: "ашкана, Wi-Fi, унаа токтотуу",
+        perk3Title: "Түз байланыш", perk3Text: "WhatsApp аркылуу тез жооп",
+        heroTag: "Yacht Village • Чолпон-Ата",
+        roomsTitle: "Студия-батирлер", roomsSub: "Өзүңүзгө ылайык студияны тандаңыз. Төмөнкү калькулятор бааны автоматтык эсептейт.",
+        nearbyTitle: "Комплекстин жанында", nearbySub: "Сейилдөө, сууга түшүү жана эс алуу үчүн баары жакын.",
+        near1Title: "Жээк жана пирс", near1Text: "Кумдуу жээк, тунук суу жана көл бойлой сейилдөө.",
+        near2Title: "Чолпон-Ата инфратүзүмү", near2Text: "Кафелер, дүкөндөр жана ыңгайлуу жол.",
+        near3Title: "Yacht Village аймагы", near3Text: "Кайтарылуучу аймак, жашыл бактар жана тынч эс алуу.",
+        galleryTitle: "Аймак, студиялар жана көрүнүштөр", gallerySub: "Толук көрүү үчүн каалаган сүрөттү басыңыз.",
+        tabAll: "Баары", tabFlats: "Студиялар", tabLake: "Көл жана жээк", tabTerritory: "Аймак",
+        videoTitle: "Комплекс жана көл жээги жөнүндө видео",
+        videoDesc: "Плеерде ойнотуу үчүн скрипттеги `VIDEO_URL` ичине `.mp4` шилтемесин коюңуз же Instagram'дан көрүңүз.",
+        videoBtn: "Instagram'дан көрүү",
+        socialTitle: "Жаңы сүрөттөр жана бош күндөр", socialSub: "Instagram баракчасын караңыз же Booking.com аркылуу көрүңүз.",
+        termsTitle: "Жашоо эрежелери", termsSub: "Ыңгайлуу эс алуу үчүн ачык жана жөнөкөй шарттар.",
+        term1Title: "Кирүү жана чыгуу", term1Text: "Кирүү саат 13:00дөн баштап, чыгуу саат 11:00гө чейин. Башка убакытты алдын ала макулдашууга болот.",
+        term2Title: "Тынчтык жана тазалык", term2Text: "Комплекс үй-бүлөлүк тынч эс алууга багытталган. Кечки жана түнкү убакта тынчтыкты сактаңыз.",
+        seasonsTitle: "Ысык-Көл жыл бою", seasonsSub: "Чолпон-Ата көлдүн түндүк жээгинде, ~1600 м бийиктикте жайгашкан — жыл бою таза аба.",
+        seasonSummer: "Жай", seasonAutumn: "Күз", seasonWinter: "Кыш", seasonSpring: "Жаз",
+        faqTitle: "Көп берилүүчү суроолор",
+        bookTitle: "Бааны эсептөө жана өтүнмө", bookSub: "Студияны жана күндөрдү тандаңыз — баасы эсептелип, өтүнмө WhatsApp'ка жөнөтүлөт.",
+        lblName: "Атыңыз", lblPhone: "Телефон / WhatsApp", lblRoom: "Студия", lblGuests: "Коноктор", lblIn: "Кирүү", lblOut: "Чыгуу",
+        btnSendWa: "WhatsApp'ка жөнөтүү",
+        calcTitle: "Алдын ала эсеп", calcRoom: "Вариант", calcPriceNight: "Бир түнгө баасы", calcNights: "Түн", calcTotal: "Жалпы",
+        calcNote: "Так баа мезгилге жана жашоо мөөнөтүнө жараша брондоодо такталат.",
+        mapTitle: "Кантип жетсе болот", openInNav: "Навигатордон ачуу", copyCoords: "Координатты көчүрүү",
+        copied: "Координат көчүрүлдү",
+        footerNote: "Ысык-Көл жээгиндеги үй-бүлөлүк студия-батирлер",
+        perNight: "/ түн", selectBtn: "Тандоо",
+        tgMainBtn: "Брондоо",
+        errFields: "Сураныч, атыңызды жана телефон/WhatsApp номериңизди жазыңыз.",
+        sentNotice: "Өтүнмө түзүлдү жана WhatsApp'та ачылды."
+      }
+    };
+
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    const isTgActive = Boolean(tg && tg.initDataUnsafe && (tg.initDataUnsafe.user || tg.platform !== "unknown"));
+
+    let lang = "ru";
+    let activeGalleryCat = "all";
+    let activeSeason = "summer";
+    let lbIndex = 0;
+
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+    function hapticImpact(style = "light") {
+      try {
+        if (tg && tg.HapticFeedback) {
+          tg.HapticFeedback.impactOccurred(style);
+        }
+      } catch (_) {}
+    }
+
+    function showNotice(message) {
+      const box = $("#formNotice");
+      if (!box) return;
+      box.textContent = message;
+      box.classList.add("show");
+    }
+
+    function notifyUser(message) {
+      showNotice(message);
+      if (tg && typeof tg.showAlert === "function") {
+        try {
+          tg.showAlert(message);
+          return;
+        } catch (_) {}
+      }
+    }
+
+    function openExternalLink(url) {
+      hapticImpact("light");
+      if (tg && typeof tg.openLink === "function") {
+        try {
+          tg.openLink(url);
+          return;
+        } catch (_) {}
+      }
+      window.open(url, "_blank", "noopener");
+    }
+
+    function buildWaUrl(text) {
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    }
+
+    function syncTheme(themeName) {
+      const safeTheme = themeName === "dark" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", safeTheme);
+      if (tg && typeof tg.setHeaderColor === "function") {
+        try {
+          tg.setHeaderColor(safeTheme === "dark" ? "#111827" : "#ffffff");
+        } catch (_) {}
+      }
+      if (tg && typeof tg.setBackgroundColor === "function") {
+        try {
+          tg.setBackgroundColor(safeTheme === "dark" ? "#0b1120" : "#f6f8fa");
+        } catch (_) {}
+      }
+    }
+
+    function initTelegramWebApp() {
+      if (!tg) return;
+      try {
+        tg.ready();
+        tg.expand();
+
+        // Подхватываем имя пользователя Telegram, если поле имени ещё пустое
+        const tgUser = tg.initDataUnsafe && tg.initDataUnsafe.user;
+        if (tgUser && tgUser.first_name && !$("#guestName").value.trim()) {
+          $("#guestName").value = tgUser.first_name;
+        }
+
+        // Синхронизируем тему с tg.colorScheme, если пользователь ещё не задал ручной выбор
+        const savedTheme = localStorage.getItem("yv_theme");
+        if (savedTheme === "dark" || savedTheme === "light") {
+          syncTheme(savedTheme);
+        } else if (tg.colorScheme === "dark" || tg.colorScheme === "light") {
+          syncTheme(tg.colorScheme);
+        }
+
+        tg.onEvent("themeChanged", () => {
+          if (!localStorage.getItem("yv_theme") && tg.colorScheme) {
+            syncTheme(tg.colorScheme);
+          }
+        });
+
+        // Настраиваем MainButton Telegram для быстрого перехода к бронированию или отправки заявки
+        if (tg.MainButton) {
+          tg.MainButton.setText(I18N[lang].tgMainBtn);
+          tg.MainButton.show();
+          tg.MainButton.onClick(() => {
+            hapticImpact("medium");
+            const bookSection = $("#book");
+            const nameVal = $("#guestName").value.trim();
+            const phoneVal = $("#guestPhone").value.trim();
+            const rect = bookSection.getBoundingClientRect();
+            const isNearForm = rect.top < window.innerHeight && rect.bottom > 0;
+
+            if (isNearForm && nameVal && phoneVal) {
+              $("#bookingForm").requestSubmit();
+            } else {
+              bookSection.scrollIntoView({ behavior: "smooth" });
+              if (!nameVal) {
+                $("#guestName").focus();
+              } else if (!phoneVal) {
+                $("#guestPhone").focus();
+              }
+            }
+          });
+        }
+      } catch (err) {
+        console.warn("Telegram WebApp init fallback:", err);
+      }
+    }
+
+    function applyTexts() {
+      const dict = I18N[lang];
+      $$("[data-i]").forEach((el) => {
+        const key = el.getAttribute("data-i");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      if (tg && tg.MainButton && tg.MainButton.isVisible) {
+        try {
+          tg.MainButton.setText(dict.tgMainBtn);
+        } catch (_) {}
+      }
+      renderRooms();
+      renderGallery();
+      renderSeason();
+      renderFaq();
+      updateCalc();
+    }
+
+    function renderRooms() {
+      const dict = I18N[lang];
+      const grid = $("#roomsGrid");
+      const select = $("#roomSelect");
+      const prevVal = select.value;
+
+      grid.innerHTML = ROOMS.map((r) => `
+        <article class="card">
+          <img class="card-img" src="${r.img}" alt="${r.title[lang]}" />
+          <div class="card-body">
+            <h3>${r.title[lang]}</h3>
+            <p class="muted">${r.desc[lang]}</p>
+            <div class="price-row">
+              <span class="price">$${r.price} <span class="muted">${dict.perNight}</span></span>
+              <button type="button" class="btn" data-pick-room="${r.id}">${dict.selectBtn}</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      select.innerHTML = ROOMS.map((r) => `<option value="${r.id}">${r.title[lang]} ($${r.price}${dict.perNight})</option>`).join("");
+      if (prevVal && ROOMS.some((r) => r.id === prevVal)) {
+        select.value = prevVal;
+      }
+
+      $$("[data-pick-room]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          hapticImpact("light");
+          select.value = btn.getAttribute("data-pick-room");
+          updateCalc();
+          $("#book").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+    }
+
+    function getFilteredPhotos() {
+      return activeGalleryCat === "all" ? PHOTOS : PHOTOS.filter((p) => p.cat === activeGalleryCat);
+    }
+
+    function renderGallery() {
+      const list = getFilteredPhotos();
+      $("#galleryGrid").innerHTML = list.map((p, idx) => `
+        <button type="button" class="gallery-item" data-lb-idx="${idx}" aria-label="${p.cap[lang]}">
+          <img src="${p.src}" alt="${p.cap[lang]}" loading="lazy" />
+        </button>
+      `).join("");
+
+      $$("[data-lb-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          hapticImpact("light");
+          openLightbox(Number(btn.getAttribute("data-lb-idx")));
+        });
+      });
+    }
+
+    function openLightbox(idx) {
+      const list = getFilteredPhotos();
+      if (!list.length) return;
+      lbIndex = (idx + list.length) % list.length;
+      const item = list[lbIndex];
+      $("#lbImg").src = item.src;
+      $("#lbImg").alt = item.cap[lang];
+      $("#lbCaption").textContent = `${item.cap[lang]} (${lbIndex + 1} / ${list.length})`;
+
+      $("#lbThumbs").innerHTML = list.map((p, i) => `
+        <img class="lb-thumb ${i === lbIndex ? "active" : ""}" src="${p.src}" alt="${p.cap[lang]}" data-thumb-idx="${i}" />
+      `).join("");
+
+      $$("[data-thumb-idx]").forEach((t) => {
+        t.addEventListener("click", () => openLightbox(Number(t.getAttribute("data-thumb-idx"))));
+      });
+
+      $("#lb").classList.add("open");
+    }
+
+    function closeLightbox() {
+      $("#lb").classList.remove("open");
+    }
+
+    function renderSeason() {
+      const s = SEASONS[activeSeason];
+      $("#seasonBox").innerHTML = `<h3 style="margin-bottom:8px;">${s.title[lang]}</h3><p class="muted">${s.text[lang]}</p>`;
+    }
+
+    function renderFaq() {
+      $("#faqList").innerHTML = FAQ_ITEMS.map((item) => `
+        <details>
+          <summary>${item.q[lang]}</summary>
+          <p>${item.a[lang]}</p>
+        </details>
+      `).join("");
+    }
+
+    function calcNights() {
+      const inVal = $("#checkIn").value;
+      const outVal = $("#checkOut").value;
+      if (!inVal || !outVal) return 1;
+      const d1 = new Date(inVal);
+      const d2 = new Date(outVal);
+      const diff = Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
+      return diff > 0 ? diff : 1;
+    }
+
+    function updateCalc() {
+      const room = ROOMS.find((r) => r.id === $("#roomSelect").value) || ROOMS[0];
+      const nights = calcNights();
+      const total = room.price * nights;
+      $("#calcRoomName").textContent = room.title[lang];
+      $("#calcNightPrice").textContent = `$${room.price}`;
+      $("#calcNightsCount").textContent = String(nights);
+      $("#calcTotalPrice").textContent = `$${total}`;
+    }
+
+    function initDates() {
+      const today = new Date();
+      const tomorrow = new Date(today);
+      tomorrow.setDate(today.getDate() + 2);
+      const fmt = (d) => d.toISOString().split("T")[0];
+      $("#checkIn").value = fmt(today);
+      $("#checkOut").value = fmt(tomorrow);
+    }
+
+    $("#themeToggle").addEventListener("click", () => {
+      hapticImpact("light");
+      const current = document.documentElement.getAttribute("data-theme");
+      const next = current === "dark" ? "light" : "dark";
+      syncTheme(next);
+      localStorage.setItem("yv_theme", next);
+    });
+
+    $$(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        hapticImpact("light");
+        lang = btn.getAttribute("data-lang");
+        $$(".lang-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        applyTexts();
+      });
+    });
+
+    $$("#galleryTabs .tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        hapticImpact("light");
+        activeGalleryCat = btn.getAttribute("data-cat");
+        $$("#galleryTabs .tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        renderGallery();
+      });
+    });
+
+    $$("#seasonTabs .tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        hapticImpact("light");
+        activeSeason = btn.getAttribute("data-season");
+        $$("#seasonTabs .tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        renderSeason();
+      });
+    });
+
+    $("#lbPrev").addEventListener("click", () => openLightbox(lbIndex - 1));
+    $("#lbNext").addEventListener("click", () => openLightbox(lbIndex + 1));
+    $("#lbClose").addEventListener("click", closeLightbox);
+    $("#lb").addEventListener("click", (e) => { if (e.target === $("#lb")) closeLightbox(); });
+    document.addEventListener("keydown", (e) => {
+      if (!$("#lb").classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") openLightbox(lbIndex - 1);
+      if (e.key === "ArrowRight") openLightbox(lbIndex + 1);
+    });
+
+    ["#roomSelect", "#checkIn", "#checkOut"].forEach((sel) => {
+      $(sel).addEventListener("change", updateCalc);
+    });
+
+    $("#headerWaBtn").addEventListener("click", () => {
+      openExternalLink(buildWaUrl("Здравствуйте! Подскажите, пожалуйста, по свободным студиям в Yacht Village."));
+    });
+    $("#igLink").addEventListener("click", () => openExternalLink(INSTAGRAM_URL));
+    $("#videoIgBtn").addEventListener("click", () => openExternalLink(INSTAGRAM_URL));
+    $("#bookingLink").addEventListener("click", () => openExternalLink(BOOKING_URL));
+
+    $$("[data-ext-url]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const url = btn.getAttribute("data-ext-url");
+        if (url) openExternalLink(url);
+      });
+    });
+
+    if (VIDEO_URL) {
+      const srcEl = $("#promoVideo source");
+      srcEl.src = VIDEO_URL;
+      $("#promoVideo").load();
+    }
+
+    $("#bookingForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = $("#guestName").value.trim();
+      const phone = $("#guestPhone").value.trim();
+
+      if (!name || !phone) {
+        hapticImpact("rigid");
+        notifyUser(I18N[lang].errFields);
+        return;
+      }
+
+      const room = ROOMS.find((r) => r.id === $("#roomSelect").value) || ROOMS[0];
+      const guests = $("#guestsCount").value;
+      const checkIn = $("#checkIn").value;
+      const checkOut = $("#checkOut").value;
+      const nights = calcNights();
+      const total = room.price * nights;
+      const tgUsername = tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.username
+        ? `@${tg.initDataUnsafe.user.username}`
+        : "";
+
+      const lines = [
+        "Заявка с Telegram Mini App Yacht Village Flats:",
+        `Имя: ${name}`,
+        `Телефон: ${phone}`
+      ];
+      if (tgUsername) lines.push(`Telegram: ${tgUsername}`);
+      lines.push(
+        `Студия: ${room.title.ru}`,
+        `Гостей: ${guests}`,
+        `Даты: ${checkIn} — ${checkOut} (${nights} ноч.)`,
+        `Ориентировочно: $${total}`
+      );
+
+      const waUrl = buildWaUrl(lines.join("\n"));
+      hapticImpact("medium");
+
+      if (tg && typeof tg.showPopup === "function") {
+        try {
+          tg.showPopup({
+            title: "Yacht Village Flats",
+            message: `${room.title[lang]} • ${nights} ноч. • $${total}. Открыть чат в WhatsApp для отправки заявки?`,
+            buttons: [
+              { id: "open_wa", type: "default", text: "WhatsApp" },
+              { type: "cancel", text: "Закрыть" }
+            ]
+          }, (buttonId) => {
+            if (buttonId === "open_wa") {
+              openExternalLink(waUrl);
+              showNotice(I18N[lang].sentNotice);
+            }
+          });
+          return;
+        } catch (_) {}
+      }
+
+      openExternalLink(waUrl);
+      showNotice(I18N[lang].sentNotice);
+    });
+
+    $("#copyCoordsBtn").addEventListener("click", async () => {
+      hapticImpact("light");
+      const coords = "42.640344, 77.076241";
+      try {
+        await navigator.clipboard.writeText(coords);
+        $("#copyStatus").textContent = I18N[lang].copied;
+      } catch {
+        const tempInput = document.createElement("input");
+        tempInput.value = coords;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+        $("#copyStatus").textContent = I18N[lang].copied;
+      }
+    });
+
+    $("#year").textContent = String(new Date().getFullYear());
+    initDates();
+    applyTexts();
+    initTelegramWebApp();
+  </script>
+</body>
+</html>
